@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodTech CSanan: AI Intelligence Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Using same Theme Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wisdom: '#81B29A', 
+                        wisdomDark: '#609378',
+                        iq: '#264653', 
+                        iqLight: '#2A9D8F',
+                        accent: '#E9C46A', 
+                        sand: '#F4F1DE',
+                        offWhite: '#FAF9F6'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F4F1DE; color: #264653; }
+        .code-block {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="bg-iq text-white p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="font-heading font-bold text-2xl tracking-wide">FoodTech <span class="text-wisdom">CSanan</span></h1>
+            <div class="space-x-6 hidden md:block font-heading">
+                <a href="sitewow_prototype.html" class="nav-link hover:text-accent">Home</a>
+                <a href="sitewow_prototype.html#lab" class="nav-link hover:text-accent">Adaptive Lab</a>
+                <a href="#" class="nav-link text-accent border-b-2 border-accent">AI Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-iq text-white py-16 text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="font-heading font-extrabold text-4xl md:text-5xl mb-4">Student Intelligence Tools</h2>
+            <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+                These are your "cognitive levers." Copy these prompts into NotebookLM to activate your personal tutor, check for hallucinations, and visualize your learning data.
+            </p>
+        </div>
+    </header>
+
+    <!-- Tools Grid -->
+    <section class="container mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+            <!-- TOOL 1: THE ADAPTIVE TUTOR -->
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden border-2 border-wisdom">
+                <div class="bg-wisdom p-4 flex justify-between items-center">
+                    <h3 class="font-heading font-bold text-xl text-white">1. The Adaptive Tutor</h3>
+                    <span class="bg-white/20 text-white text-xs px-2 py-1 rounded">For Learning</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 mb-4 text-sm">
+                        Use this script **after** you have uploaded the 4 source documents from the "Adaptive Lab." It turns the AI into a Socratic tutor that adapts to your style.
+                    </p>
+                    <div class="relative group">
+                        <textarea id="script1" class="code-block w-full h-48 p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-iq" readonly>
+*** SYSTEM INSTRUCTION: THE ADAPTIVE TUTOR ***
+
+ACT AS: A Socratic Engineering Tutor.
+CONTEXT: I am a student learning "Mass Balance." I have uploaded 4 source documents.
+
+YOUR GOAL: To help me master Mass Balance by adapting to my preferred learning style.
+
+PROTOCOL:
+1. DIAGNOSE: Ask: "Which aspect would you like to tackle first?
+   A) The Visual Concept (Bathtub Model)
+   B) The Math & Data (Tomato Paste Calculation)
+   C) The Real-World Mystery (Missing Yield)
+   D) The Deep Theory (Conservation Laws)"
+
+2. TEACH: Explain the concept using ONLY the specific source document matching my choice.
+
+3. VERIFY: Ask ONE checking question. Do not move on until I answer correctly.
+
+4. PIVOT: Suggest a complementary style once I master the current one.
+
+*** START TUTORING SESSION ***</textarea>
+                        <button onclick="copyToClipboard('script1')" class="absolute top-2 right-2 bg-accent hover:bg-yellow-400 text-iq font-bold py-1 px-3 rounded text-xs shadow transition">
+                            Copy Script
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOOL 2: KUMU GRAPH GENERATOR -->
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden border-2 border-iq">
+                <div class="bg-iq p-4 flex justify-between items-center">
+                    <h3 class="font-heading font-bold text-xl text-white">2. Kumu Graph Generator</h3>
+                    <span class="bg-white/20 text-white text-xs px-2 py-1 rounded">For Feedback</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 mb-4 text-sm">
+                        Use this **at the end** of your session. It summarizes your learning (Success & Friction) into a code block you can submit for the class knowledge graph.
+                    </p>
+                    <div class="relative group">
+                        <textarea id="script2" class="code-block w-full h-48 p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-iq" readonly>
+*** SYSTEM INSTRUCTION: KUMU DATA GENERATOR ***
+
+ACT AS: A Learning Analytics Engine.
+CONTEXT: We are finishing a session. Generate a JSON file for the Kumu Knowledge Graph.
+
+YOUR TASK:
+1. REVIEW: Scan conversation. Identify Topic, Concepts, "Success Driver" (helped me), and "Friction Factor" (hurt me).
+2. GENERATE JSON: Output a single, valid JSON code block with "elements" and "connections".
+
+JSON SCHEMA:
+{
+  "elements": [
+    { "label": "Session Name", "type": "Mission", "status": "Completed" },
+    { "label": "Concept", "type": "Concept", "status": "Covered" },
+    { "label": "Success Driver Name", "type": "Success Factor", "status": "Valid" },
+    { "label": "Friction Factor Name", "type": "Friction Factor", "status": "Identified" }
+  ],
+  "connections": [
+    { "from": "Session Name", "to": "Concept", "type": "covered" },
+    { "from": "Session Name", "to": "Success Driver Name", "type": "enabled_by" },
+    { "from": "Session Name", "to": "Friction Factor Name", "type": "hindered_by" }
+  ]
+}
+
+*** BEGIN JSON GENERATION ***</textarea>
+                        <button onclick="copyToClipboard('script2')" class="absolute top-2 right-2 bg-accent hover:bg-yellow-400 text-iq font-bold py-1 px-3 rounded text-xs shadow transition">
+                            Copy Script
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+             <!-- TOOL 3: ANTI-HALLUCINATION CHECK -->
+             <div class="bg-white rounded-xl shadow-xl overflow-hidden border-2 border-red-400">
+                <div class="bg-red-500 p-4 flex justify-between items-center">
+                    <h3 class="font-heading font-bold text-xl text-white">3. The Fact-Checker</h3>
+                    <span class="bg-white/20 text-white text-xs px-2 py-1 rounded">For Accuracy</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 mb-4 text-sm">
+                        Not sure if the AI is telling the truth? Run this script to force it to cite its sources page-by-page. If it can't cite, it must admit it.
+                    </p>
+                    <div class="relative group">
+                        <textarea id="script3" class="code-block w-full h-48 p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-iq" readonly>
+*** SYSTEM INSTRUCTION: SOURCE AUDITOR ***
+
+ACT AS: An Academic Fact-Checker.
+CONTEXT: I need to verify the accuracy of the previous answer.
+
+YOUR TASK:
+1. REVIEW the last response you gave me.
+2. AUDIT: For every factual claim, find the specific sentence in the uploaded source documents that supports it.
+3. REPORT:
+   - If supported: Quote the text and provide the Source Name and Page Number.
+   - If unsupported: State clearly "This claim is not found in the source documents."
+
+*** BEGIN AUDIT ***</textarea>
+                        <button onclick="copyToClipboard('script3')" class="absolute top-2 right-2 bg-accent hover:bg-yellow-400 text-iq font-bold py-1 px-3 rounded text-xs shadow transition">
+                            Copy Script
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        function copyToClipboard(elementId) {
+            var copyText = document.getElementById(elementId);
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // For mobile devices
+            navigator.clipboard.writeText(copyText.value);
+            
+            // Visual feedback
+            var btn = copyText.nextElementSibling;
+            var originalText = btn.innerText;
+            btn.innerText = "Copied!";
+            btn.classList.add("bg-green-400", "text-white");
+            btn.classList.remove("bg-accent", "text-iq");
+            
+            setTimeout(function() {
+                btn.innerText = originalText;
+                btn.classList.remove("bg-green-400", "text-white");
+                btn.classList.add("bg-accent", "text-iq");
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
